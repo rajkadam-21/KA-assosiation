@@ -1,0 +1,9 @@
+const express = require("express");
+const router = express.Router();
+const controller = require("../controllers/party.controller");
+const { protect } = require("../middlewares/auth.middleware");
+
+router.post("/",protect, controller.createParty);
+router.post("/:id/pay",protect, controller.payAmount);
+
+module.exports = router;
