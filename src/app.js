@@ -12,11 +12,13 @@ const { servicesVersion } = require("typescript");
 
 app.use(cors());
 app.use(cookieParser());
-app.use(express.json);
+app.use(express.json());
 
-app.get("/",() => {
-    console.log("welcome in app");
-})
+
+app.get("/test", (req, res) => {
+  console.log("API hit");
+  res.json({ message: "Working" });
+});
 
 app.use("/api/admin", require("./routes/admin.routes"));
 app.use("/api/groups", require("./routes/group.routes"));

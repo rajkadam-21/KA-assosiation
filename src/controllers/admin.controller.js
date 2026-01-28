@@ -10,6 +10,7 @@ exports.registerAdmin = async (req, res) => {
 
 exports.loginAdmin = async (req, res) => {
   const { email, password } = req.body;
+  console.log(email, password)
   const { token } = await adminService.loginAdmin(email, password);
 
   res.json({

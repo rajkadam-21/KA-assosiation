@@ -15,6 +15,8 @@ exports.createAdmin = async (data) => {
 };
 
 exports.loginAdmin = async (email, password) => {
+
+ 
   const admin = await Admin.findOne({ email }).select("+password");
   if (!admin) throw new Error("Invalid credentials");
 
