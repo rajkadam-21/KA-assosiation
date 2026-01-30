@@ -46,3 +46,15 @@ exports.closeGroup = async (groupId, adminId) => {
 
   return group;
 };
+
+exports.getGroupMonthlyStatus = async (groupId) => {
+  const parties = await Party.find({ groupId });
+
+  const auctions = await Auction.find({ groupId })
+    .populate("prizedPartyId", "name");
+
+  return {
+    parties,
+    auctions,
+  };
+};

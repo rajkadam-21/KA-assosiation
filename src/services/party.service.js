@@ -31,3 +31,38 @@ exports.payAmount = async (partyId, amount) => {
 
   return party.save();
 };
+
+exports.markAsPrized = async (partyId, prizeMonth) => {
+  const party = await Party.findById(partyId);
+  if (!party) throw new Error("Party not found");
+
+  if (party.prizeStatus === "PRIZED") {
+    throw new Error("Party already prized");
+  }
+
+  const group = await Group.findById(party.groupId);
+
+  party.prizeStatus = "PRIZED";
+  party.prizeMonth = prizeMonth;
+  party.prizeAmount = group.amount;
+
+  await party.save();
+
+  return party;
+};
+
+
+exports.getPartiesByGroup = async (groupId) => {
+  const group = await Group.findById(groupId);
+  if (!group) {
+    throw new Error("Group not found");
+  }
+
+  const parties = await Party.find({ groupId })
+    .sort({ createdAt: 1 });
+
+  return {
+    group,
+    parties,
+  };
+};

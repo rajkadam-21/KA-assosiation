@@ -7,43 +7,73 @@ const partySchema = new mongoose.Schema(
       ref: "Group",
       required: true,
     },
+
+    // 🔹 PARTY TYPE
+    partyType: {
+      type: String,
+      enum: ["SINGLE", "GROUP"],
+      default: "SINGLE",
+    },
+
+    // 🔹 SINGLE PERSON
     name: {
       type: String,
-      required: true,
+      required: function () {
+        return this.partyType === "SINGLE";
+      },
     },
-    mobileNo: {
+
+    // 🔹 GROUP PARTY
+    members: [
+      {
+        name: String,
+        mobileNo: Number,
+      },
+    ],
+
+    mobileNo: Number,
+    email: String,
+    address: String,
+
+    // 🔹 PRIZE STATUS
+    prizeStatus: {
+      type: String,
+      enum: ["PRIZED", "UNPRIZED"],
+      default: "UNPRIZED",
+    },
+
+    prizeMonth: {
+      type: String, // "2026-03"
+    },
+
+    prizeAmount: {
       type: Number,
-      required: true,
     },
-    email: {
-      type: String,
-    },
-    address: {
-      type: String,
-    },
+
     amountPaid: {
       type: Number,
       default: 0,
     },
+
     dueAmount: {
       type: Number,
       default: 0,
     },
+
+    penaltyAmount: {
+      type: Number,
+      default: 0,
+    },
+
     due: {
       type: Boolean,
       default: false,
     },
+
     joinDate: {
       type: Date,
       default: Date.now,
     },
-    penaltyAmount: {
-  type: Number,
-  default: 0,
-},
-lastDueAppliedMonth: {
-  type: String, // "2026-02"
-},
   },
   { timestamps: true }
 );

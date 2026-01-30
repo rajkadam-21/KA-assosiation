@@ -27,15 +27,16 @@ const groupSchema = new mongoose.Schema(
     duration: {
       type: Number, // months
       required: true,
+      
     },
     status: {
-  type: String,
-  enum: ["ACTIVE", "COMPLETED"],
-  default: "ACTIVE",
-},
-closedAt: {
-  type: Date,
-},
+      type: String,
+      enum: ["ACTIVE", "COMPLETED"],
+      default: "ACTIVE",
+    },
+    closedAt: {
+      type: Date,
+    },
 
   },
   { timestamps: true }

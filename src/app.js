@@ -25,6 +25,7 @@ app.use("/api/groups", require("./routes/group.routes"));
 app.use("/api/parties", require("./routes/party.routes"));
 app.use("/api/dashboard", require("./routes/dashboard.routes"));
 app.use("/api/payments", require("./routes/payment.routes"));
+app.use("/api/auctions", require("./routes/auction.routes"));
 
 
 module.exports = server;

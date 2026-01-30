@@ -11,6 +11,7 @@ exports.getGroups = async (req, res) => {
 };
 
 exports.closeGroup = async (req, res) => {
+  console.log(req.admin.id)
   const group = await groupService.closeGroup(
     req.params.groupId,
     req.admin.id
@@ -18,6 +19,6 @@ exports.closeGroup = async (req, res) => {
 
   res.json({
     message: "Group closed successfully",
-    group,
+    group, 
   });
 };
